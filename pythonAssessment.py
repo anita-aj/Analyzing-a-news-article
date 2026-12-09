@@ -58,3 +58,15 @@ def count_paragraphs(text):
     return count
 
 
+ #Return the number of sentences ending in . ! or ?
+def count_sentences(text):
+    if not text.strip():
+        return 1
+
+    text = text.replace("Inc.", "Inc").replace("Dr.", "Dr")
+    text = text.replace("!", ".").replace("?", ".")
+    count = 0
+    for sentence in text.split("."):
+        if get_words(sentence):  # skip pieces that have no words
+            count += 1
+    return count
