@@ -33,3 +33,15 @@ def identify_most_common_word(text):
         word_counts[word] = word_counts.get(word, 0) + 1
     return max(word_counts, key=word_counts.get)
 
+
+ #Return the average length of the words in text.
+def calculate_average_word_length(text):
+   
+    words = get_words(text)
+    if not words:
+        return 0
+
+    total_length = 0
+    for word in words:
+        total_length += len(word)
+    return total_length / len(words)
