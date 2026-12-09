@@ -45,3 +45,16 @@ def calculate_average_word_length(text):
     for word in words:
         total_length += len(word)
     return total_length / len(words)
+
+#Return the number of blocks of text separated by empty lines.
+def count_paragraphs(text):
+    if not text.strip():
+        return 1
+
+    count = 0
+    for paragraph in text.split("\n\n"):
+        if paragraph.strip():
+            count += 1
+    return count
+
+
