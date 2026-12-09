@@ -74,11 +74,10 @@ def count_sentences(text):
 
 #Read the article and display the results.
 def main():
-    
     with open("news_article.txt", "r", encoding="utf-8") as file:
         article = file.read()
 
-    
+
     average_length = calculate_average_word_length(article)
     print(f"Most common word: {identify_most_common_word(article)}")
     print(f"Average word length: {average_length:.2f}")
@@ -93,9 +92,15 @@ def main():
         if search_word.lower() == "quit":
             print("Goodbye!")
             break
+        elif search_word.strip() == "":
+            print("You did not enter a word. Please try again.")
+        else:
+            word_count = count_specific_word(article, search_word)
 
-        word_count = count_specific_word(article, search_word)
-        print(f"The word '{search_word}' appears {word_count} times.")
+            if word_count == 0:
+                print(f"The word '{search_word}' was not found.")
+            else:
+                print(f"The word '{search_word}' appears {word_count} times.")
 
 if __name__ == "__main__":
     main()
