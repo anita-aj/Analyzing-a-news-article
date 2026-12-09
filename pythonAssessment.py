@@ -12,3 +12,10 @@ def get_words(text):
 
 
 
+def count_specific_word(text, search_word):
+    #Return how many times search_word appears in text.
+    search_words = get_words(search_word)
+    if not search_words:
+        return 0
+    return get_words(text).count(search_words[0])
+
