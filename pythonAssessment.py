@@ -1,5 +1,6 @@
+ #Return a list of lowercase words without punctuation.
 def get_words(text):
-    #Return a list of lowercase words without punctuation.
+   
     words = []
     for word in text.lower().split():
         clean_word = ""
@@ -11,11 +12,24 @@ def get_words(text):
     return words
 
 
-
+ #Return how many times search_word appears in text.
 def count_specific_word(text, search_word):
-    #Return how many times search_word appears in text.
+   
     search_words = get_words(search_word)
     if not search_words:
         return 0
     return get_words(text).count(search_words[0])
+
+
+#Return the most common word, or None if there are no words.
+def identify_most_common_word(text):
+    
+    words = get_words(text)
+    if not words:
+        return None
+
+    word_counts = {}
+    for word in words:
+        word_counts[word] = word_counts.get(word, 0) + 1
+    return max(word_counts, key=word_counts.get)
 
